@@ -1,0 +1,697 @@
+FINDMYLOSTPET — MOBILE APP UI/UX DESIGN GENERATION SPEC
+Role: Senior UI/UX Designer + Product Designer
+Goal: Generate a complete, scalable, modern, highly usable mobile app interface for lost pet discovery, reporting, and post management.
+Target Platform: Android and iOS
+Technology Context: Flutter mobile app, .NET 10 backend APIs, Google Maps, Apple/Google subscriptions.
+
+============================================================
+1. PRODUCT CONTEXT
+============================================================
+
+Product Name: FindMyLostPet
+Platforms:
+- Mobile App: Android and iOS
+- Admin Dashboard: Responsive Web Dashboard
+
+Technology Context:
+- Mobile app will be built in Flutter
+- Backend will be .NET 10
+- Admin dashboard will be Angular
+
+Primary Product Goal:
+Help users quickly post, search, and discover lost pet reports based on location, while giving admins and content moderators tools to manage a high volume of users, posts, reports, subscriptions, categories, and transactions.
+
+Core Experience:
+- Users log in with Google or Apple.
+- Users see nearby lost pet posts on a map.
+- Users can search/filter posts by location, radius, and animal category.
+- Users can create a lost pet post, with a subscription/paywall flow.
+- Free users can create 2 posts within 24 hours from their first post. Free posts stay active for 10 minutes, then become Closed.
+- Subscribed users can keep posts active until subscription expiry.
+- Users can have only one Active post at a time. Creating a new post automatically closes the previous active post.
+- Admins manage users, posts, reports, categories, subscriptions, transactions, and analytics.
+- Content Moderators can review/close posts and review reported posts only.
+
+============================================================
+2. UX PRINCIPLES TO FOLLOW
+============================================================
+
+Design Principles:
+1. Speed first: Users who lost pets are stressed. Prioritize fast posting, quick scanning, and easy contact.
+2. Map + list balance: Do not rely only on the map. Provide a synchronized list/bottom sheet for easier scanning.
+3. Progressive disclosure: Show simple views first, reveal advanced filters/details only when needed.
+4. High data usability: The system must remain usable with thousands of posts and users.
+5. Accessibility: Use readable typography, strong contrast, large tap targets, clear states, and screen-reader-friendly structure.
+6. Error prevention: Confirm destructive actions like delete account, delete post, close post, and disable user.
+7. Clear status visibility: Active, Closed, Reported, Disabled, Subscription Status, and Daily Limit states must be obvious.
+8. Trust and safety: Make reporting abuse easy, but reports are manually reviewed. Do not auto-hide reported content.
+9. Mobile efficiency: Keep common actions within thumb reach. Avoid long forms where possible.
+10. Admin efficiency: Prioritize filtering, saved views, bulk scanning, server-side pagination, sorting, and clear row actions.
+
+============================================================
+3. VISUAL DESIGN DIRECTION
+============================================================
+
+Style:
+- Clean, friendly, trustworthy, modern, warm, and location-focused.
+- Avoid overly playful design that reduces trust.
+- Use soft rounded cards, clear iconography, and map-first interaction.
+
+Recommended Brand Feel:
+- Compassionate
+- Reliable
+- Fast
+- Community-oriented
+- Safety-focused
+
+Suggested Color System:
+- Primary: Warm blue or teal for trust and map interaction.
+- Secondary: Warm amber/orange for urgent lost-pet actions.
+- Success: Green for active subscription/success states.
+- Warning: Amber for limits, expiry, and pending review.
+- Danger: Red for delete, disable, and report abuse actions.
+- Neutral: Light gray backgrounds, white cards, dark readable text.
+
+Typography:
+- Mobile: Use large readable text, minimum 14sp body, 16sp form fields, 18-22sp section titles.
+- Dashboard: Use 14-16px body, 18-24px headings, compact but readable tables.
+
+Accessibility:
+- Minimum 44x44 px tap targets.
+- Do not use color alone to communicate status.
+- Add icons/labels for status chips.
+- Forms must include labels, helper text, error messages, and validation states.
+
+============================================================
+
+============================================================
+MOBILE-SPEC FOCUS
+============================================================
+This file is ONLY for the mobile app. Do not generate admin dashboard screens from this file.
+Prioritize emotional urgency, speed, trust, accessibility, and data usability for map/list discovery at scale.
+
+Large-data mobile UX requirements:
+- Use marker clustering when many posts exist in the same map area.
+- Always pair the map with a synchronized list/bottom sheet so users can scan many results without relying only on pins.
+- Use filter chips and progressive disclosure rather than showing every filter at once.
+- Use server-side search/filtering for location, radius, category, and status where applicable.
+- Use skeleton loading states for map markers, list cards, post details, and image grids.
+- Preserve map position, selected filters, and last searched location when users navigate back.
+- Use clear empty states for no posts, no location, no search results, expired post, and free limit reached.
+- Keep key actions thumb-accessible: Create Post, Search, Filter, My Post, and Profile.
+
+============================================================
+4. MOBILE APP INFORMATION ARCHITECTURE
+============================================================
+
+Primary Mobile Navigation:
+Use bottom navigation with 4 main tabs:
+1. Map
+2. Search
+3. My Post
+4. Profile
+
+Floating Primary Action:
+- A prominent “Post Lost Pet” button should be available from Map and Search screens.
+- The button can be a Floating Action Button or sticky bottom CTA.
+
+Mobile User Roles:
+- Logged-in user only. No guest mode.
+
+============================================================
+5. MOBILE APP SCREEN LIST
+============================================================
+
+Generate the following mobile screens:
+
+A. Authentication
+1. Splash Screen
+2. Welcome / Onboarding Screen
+3. Login Screen with Google and Apple
+4. Permission Request Screen for Location
+5. Manual Location Search Screen
+
+B. Main Discovery
+6. Map Home Screen
+7. Map Home with Location Denied State
+8. Map Home with No Posts Nearby State
+9. Map Home with Many Posts / Marker Clusters
+10. Map Marker Preview Bottom Sheet
+11. Post Details Screen
+12. Search / Filter Screen
+13. Search Results List Screen
+14. Empty Search Results Screen
+
+C. Posting Flow
+15. Paywall / Subscription Prompt Screen
+16. Create Post Step 1: Pet Details
+17. Create Post Step 2: Location Selection
+18. Create Post Step 3: Contact and Photos
+19. Create Post Review Screen
+20. Post Published Success Screen
+21. Daily Free Limit Reached Screen
+22. One Active Post Warning Screen
+23. Edit Post Screen
+24. Close Post Confirmation Modal
+25. Delete Post Confirmation Modal
+
+D. User Area
+26. My Post Screen, Active Post State
+27. My Post Screen, Closed Post State
+28. My Post Screen, No Post State
+29. Profile Screen
+30. Edit Profile Screen
+31. Delete Account Confirmation Flow
+32. Logout Confirmation Modal
+
+E. Subscriptions
+33. Subscription Plans Screen
+34. Subscription Active Screen
+35. Subscription Expired / Free Mode Screen
+36. Subscription Cancelled But Active Until Expiry State
+
+F. Trust and Safety
+37. Report Abuse Screen
+38. Report Submitted Success Screen
+
+G. System States
+39. Loading Skeleton State
+40. Offline / Network Error Screen
+41. Generic Error Screen
+42. Form Validation Error States
+
+============================================================
+6. MOBILE APP DETAILED UX SPEC
+============================================================
+
+6.1 Splash Screen
+- Show app logo and product name.
+- Minimal, fast loading.
+- Route user to login if not authenticated, otherwise to Map Home.
+
+6.2 Welcome / Onboarding
+Purpose:
+Explain app value quickly.
+
+Content:
+- “Find and report lost pets near you.”
+- “View nearby posts on a map.”
+- “Create a post in minutes.”
+
+CTA:
+- Continue to Login
+
+6.3 Login Screen
+Elements:
+- App logo
+- Short supportive headline
+- Button: Continue with Google
+- Button: Continue with Apple
+- Terms and Privacy Policy links
+
+UX Notes:
+- Keep login simple.
+- Do not show email/password login unless required later.
+
+6.4 Location Permission Screen
+Purpose:
+Ask for location access to show nearby lost pets.
+
+Primary CTA:
+- Enable Location
+
+Secondary CTA:
+- Enter Location Manually
+
+If permission denied:
+- Show friendly explanation.
+- Provide Manual Location Search.
+
+6.5 Manual Location Search
+Elements:
+- Search input with location autocomplete
+- Recent selected locations if available
+- Use selected location CTA
+- Map preview optional
+
+UX Notes:
+- Location search should be forgiving.
+- Show clear selected city/address before confirming.
+
+6.6 Map Home Screen
+Primary Layout:
+- Full-screen Google Map.
+- Top search bar: “Search location or pet type.”
+- Filter chip row: Radius, Category, Status, Sort.
+- Map markers for posts.
+- Bottom sheet/list preview with nearby posts.
+- Floating “Post Lost Pet” CTA.
+
+High Data Handling:
+- Use marker clustering when many posts are in the same area.
+- Clusters show count.
+- Tapping cluster zooms in.
+- Tapping marker opens preview bottom sheet.
+- Do not load all posts at once. Load by map viewport, selected radius, and pagination.
+- Show “Search this area” button when user pans the map.
+- Use skeleton loading for map/list refresh.
+
+6.7 Map Marker Preview Bottom Sheet
+Elements:
+- Pet photo thumbnail
+- Title
+- Category chip
+- Distance from selected location
+- Status chip
+- Short location label
+- CTA: View Details
+
+UX Notes:
+- Bottom sheet should be swipeable.
+- Support collapsed, half, and full states.
+
+6.8 Post Details Screen
+Elements:
+- Photo carousel, maximum 3 photos
+- Title
+- Status chip: Active or Closed
+- Category
+- Description
+- Location shown on small map preview
+- Contact section:
+  - Phone number if provided
+  - Email if provided
+- Report Abuse link
+- Created date/time
+
+Important:
+- Do not expose raw latitude/longitude values.
+- If phone/email are missing, show “No contact method provided” or hide missing fields gracefully.
+
+6.9 Search / Filter Screen
+Filters:
+- Location
+- Radius
+- Radius unit: km or miles
+- Category
+- Status if useful: Active / Closed
+- Sort by: Nearest, Newest, Recently Closed
+
+UX for Large Data:
+- Use filter chips on mobile.
+- Show active filters clearly.
+- Add “Clear all filters.”
+- Update results quickly.
+- Use debounced search.
+- Provide empty states with suggestions.
+
+6.10 Search Results List
+Layout:
+- Search bar at top
+- Active filter chips
+- List of post cards
+- Optional toggle: Map / List
+
+Post Card:
+- Thumbnail
+- Title
+- Category chip
+- Distance
+- Status
+- Location label
+- Created date
+
+List Behavior:
+- Use infinite scroll or “Load more” for mobile lists.
+- Keep map results synchronized with filters.
+
+6.11 Paywall / Subscription Prompt
+Trigger:
+Shown before creating a post.
+
+Content:
+- Explain free option clearly.
+- Free: Post active for 10 minutes, max 2 posts within 24 hours from first post.
+- Monthly: Keep posts active while subscription is active.
+- Yearly: Keep posts active while subscription is active.
+
+Actions:
+- Continue Free
+- Choose Monthly
+- Choose Yearly
+
+UX Notes:
+- Do not block free posting completely.
+- Make pricing cards simple.
+- Show subscription terms and platform billing note.
+
+6.12 Create Post Flow
+Use a step-by-step form to reduce cognitive load.
+
+Step 1: Pet Details
+Fields:
+- Title, required
+- Description, required
+- Category, required, selected from admin categories
+
+Step 2: Location
+Fields:
+- Search/select location
+- Map preview
+- Confirm location
+
+Step 3: Contact and Photos
+Fields:
+- Phone number, optional
+- Email address, optional
+- Photos, max 3
+
+Step 4: Review
+- Show full summary.
+- Show status/expiry explanation based on free/subscribed user.
+- Button: Publish Post
+
+Validation:
+- Title required
+- Description required
+- Category required
+- Location required
+- Maximum 3 photos
+- Phone/email optional but validate format if entered
+
+6.13 One Active Post Warning
+When user already has an Active post and starts a new post:
+- Show warning: “You can only have one active post. Publishing this will close your current active post.”
+Actions:
+- Continue and Close Old Post
+- Cancel
+
+6.14 Daily Free Limit Reached
+When free user has reached 2 posts within 24 hours from first post:
+- Explain limit clearly.
+- Show next available posting time.
+- Offer subscription CTA.
+
+6.15 My Post Screen
+Because users can only have one active post, this screen should focus on the current or latest post.
+
+States:
+- Active post
+- Closed post
+- No post
+
+Actions:
+- Edit
+- Close
+- Delete
+- Create New Post
+
+If creating new post from here:
+- Show one-active-post warning if applicable.
+
+6.16 Profile Screen
+Elements:
+- Profile image
+- Name
+- Email/login provider
+- Subscription status
+- Edit profile
+- Manage subscription / plan info
+- Logout
+- Delete account
+
+6.17 Delete Account Flow
+Use a multi-step confirmation:
+- Explain account will be soft deleted.
+- Explain all active posts will be closed.
+- Ask for confirmation.
+- Use danger styling.
+
+6.18 Report Abuse
+Fields:
+- Reason dropdown: Spam, Fake post, Inappropriate content, Wrong information, Other
+- Optional description
+- Submit report
+
+After submit:
+- Show success screen: “Thanks. Our team will review this manually.”
+
+============================================================
+7. MOBILE EMPTY, ERROR, AND LOADING STATES
+============================================================
+
+Required States:
+- No posts nearby
+- No search results
+- Location denied
+- Network error
+- Map loading
+- List loading skeleton
+- Form validation errors
+- Image upload error
+- Subscription purchase failed
+- Subscription purchase success
+- Daily post limit reached
+- Account disabled
+
+Empty State UX:
+- Use friendly illustration or icon.
+- Explain what happened.
+- Provide a useful next action.
+
+Example:
+No posts nearby:
+“Nothing nearby yet. Try increasing your radius or searching another location.”
+CTA: Adjust Filters
+
+============================================================
+
+============================================================
+MOBILE COMPONENT DESIGN SYSTEM
+============================================================
+Use a mobile-first component system derived from the shared design system below.
+
+Key mobile components:
+- Primary CTA button
+- Secondary button
+- Destructive button
+- Icon button
+- Map marker
+- Marker cluster
+- Bottom sheet
+- Post preview card
+- Post details card
+- Search field
+- Location search result row
+- Filter chips
+- Radius selector
+- Category selector
+- Image uploader with max 3 photos
+- Subscription plan card
+- Paywall benefit row
+- Status badge: Active, Closed
+- Report abuse form
+- Confirmation modal
+- Toast/snackbar
+- Empty state illustration block
+- Loading skeleton
+- Offline banner
+
+12. COMPONENT DESIGN SYSTEM
+============================================================
+
+Mobile Components:
+- Primary button
+- Secondary button
+- Danger button
+- Bottom navigation
+- Floating action button
+- Search bar
+- Filter chips
+- Category chips
+- Status chips
+- Post card
+- Map marker
+- Cluster marker
+- Bottom sheet
+- Photo carousel
+- Stepper form
+- Empty state
+- Error state
+- Confirmation modal
+- Paywall pricing card
+
+Dashboard Components:
+- Sidebar navigation
+- Top bar
+- Date range picker
+- Metric cards
+- Charts
+- Data table
+- Table filter bar
+- Search input
+- Filter chips
+- Status chips
+- User status badge
+- Subscription badge
+- Drawer details panel
+- Confirmation modal
+- Export modal
+- Toast notifications
+- Empty table state
+- Loading skeleton rows
+
+Status Chip Design:
+- Active: success style
+- Closed: neutral/gray style
+- Reported: warning style
+- Disabled: danger style
+- Deleted: muted/danger style
+- Subscription Active: success style
+- Subscription Cancelled: warning style
+- Subscription Expired: neutral style
+
+============================================================
+13. COPY AND MICROCOPY GUIDELINES
+============================================================
+
+Tone:
+- Clear
+- Helpful
+- Calm
+- Supportive
+- Direct
+
+Examples:
+
+Location denied:
+“We need a location to show lost pets near you. You can enable location or enter an area manually.”
+
+No posts nearby:
+“No lost pet posts found nearby. Try increasing your radius or searching another location.”
+
+Daily free limit reached:
+“You have used your 2 free posts for this 24-hour period. You can post again at [time] or subscribe to keep posts active longer.”
+
+One active post warning:
+“You can only have one active post. Publishing a new post will close your current active post.”
+
+Report submitted:
+“Thanks for reporting this post. Our team will review it manually.”
+
+Delete account:
+“Deleting your account will deactivate your profile and close all active posts. This action cannot be undone from the app.”
+
+============================================================
+
+============================================================
+MOBILE RESPONSIVE REQUIREMENTS
+============================================================
+Design for:
+- Small phones
+- Standard phones
+- Large phones
+- Tablet-friendly layouts if available in the UI generation model
+
+Mobile-specific layout rules:
+- Bottom navigation must remain visible on main screens.
+- Floating Create Post action should not cover important map controls.
+- Bottom sheets must be draggable and support collapsed/half/full states.
+- Forms should be broken into clear steps with progress indicators.
+- Filters should use chips, bottom sheets, or modal panels, not dense sidebars.
+
+14. RESPONSIVE DESIGN REQUIREMENTS
+============================================================
+
+Mobile:
+- Design for iPhone and Android common sizes.
+- Prioritize one-handed use.
+- Use bottom sheets for map interactions.
+- Keep forms split into steps.
+
+Admin Dashboard:
+- Desktop-first responsive web design.
+- Minimum optimized width: 1366px.
+- Must also support tablet widths gracefully.
+- On smaller screens, collapse sidebar.
+- Tables should remain usable with horizontal scroll and sticky important columns.
+
+============================================================
+
+============================================================
+MOBILE FINAL OUTPUT EXPECTATIONS FOR UI/UX AI MODEL
+============================================================
+Generate:
+1. All mobile app screens listed in this spec.
+2. Mobile design system and reusable components.
+3. Map clustering states.
+4. Map/list synchronized browsing states.
+5. Search, filter, radius, and category states.
+6. Create/edit post flow.
+7. Paywall and subscription flow.
+8. My Post management flow.
+9. Report abuse flow.
+10. Empty/loading/error/offline states.
+11. Accessibility-focused layouts and microcopy.
+
+============================================================
+16. SAMPLE DATA TO USE IN MOCKUPS
+============================================================
+
+Animal categories:
+- Dog
+- Cat
+- Bird
+- Rabbit
+- Other
+
+Post statuses:
+- Active
+- Closed
+
+User statuses:
+- Active
+- Disabled
+- Deleted
+
+Subscription statuses:
+- Active
+- Cancelled
+- Expired
+
+Admin roles:
+- Admin
+- Content Moderator
+
+Example post titles:
+- Lost Golden Retriever near Central Park
+- Missing black cat, last seen near Oak Street
+- Lost parrot around Riverside Area
+- Missing white rabbit near Market Road
+
+Example dashboard scale:
+- Total users: 125,000+
+- Total posts: 320,000+
+- Active posts: 8,400+
+- Daily posts: 2,000+
+- Reported posts: 1,250+
+
+============================================================
+
+============================================================
+17. IMPORTANT CONSTRAINTS
+============================================================
+
+- Do not design push notification screens.
+- Do not design in-app chat.
+- Do not design multi-language settings.
+- Do not expose raw latitude/longitude to normal mobile users.
+- Do not allow mobile users to create custom categories.
+- Reported posts are manually reviewed only.
+- Content Moderators cannot disable users, manage categories, export users, view transactions, or manage subscriptions.
+- Free users can create 2 posts within 24 hours from their first post.
+- Free posts close automatically after 10 minutes.
+- Users can have only one active post.
+- Deleted posts and deleted users are soft deleted.
+
+END OF SPEC
